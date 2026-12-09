@@ -30,9 +30,10 @@
 		<nav class="nav__bar" aria-label="Main">
 			<a class="brand" href="./"><svg aria-hidden="true"><use href="#i-mark"/></svg>Halcyon</a>
 			<a class="nav__link" href="docs.html" aria-current="page">Docs</a>
+			<a class="nav__link nav__link--wide" href="reference.html">Reference</a>
 			<a class="nav__link" href="play.html">Try it</a>
-			<a class="nav__link nav__link--wide" href="#looks">Looks</a>
-			<a class="nav__link nav__link--wide" href="#assistants">For AI</a>
+			<a class="nav__link nav__link--wide" href="docs.html#looks">Looks</a>
+			<a class="nav__link nav__link--wide" href="docs.html#assistants">For AI</a>
 			<a class="icon-button" href="https://github.com/ScriptsForDays/Halcyon" aria-label="Halcyon on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
 			<button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
 				<svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -75,7 +76,7 @@
 
 		<main class="prose" id="main">
 			<h1>Halcyon docs</h1>
-			<p class="lede">Everything you need to build a hub, in reading order. Each part links to the full reference on GitHub when there's more to say.</p>
+			<p class="lede">Everything you need to build a hub, in reading order. Every option, with its type and default, is on the <a href="reference.html">reference page</a>.</p>
 
 			<section id="start" aria-labelledby="start-h">
 				<h2 id="start-h"><a class="heading-link" href="#start">Getting started</a></h2>
@@ -382,7 +383,7 @@ Window:AddUpdate({ Version = <span class="tok-s">"1.2.1"</span>, Entries = { { K
 					<button class="copy" type="button"><svg class="icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon-check" aria-hidden="true"><use href="#i-check"/></svg><span class="copy__label">Copy</span></button>
 				</div>
 				<figure class="picture">
-					<img src="img/looks-updates.jpg" width="1095" height="568" alt="The update log tab with search, kind filters and the latest release open" loading="lazy">
+					<img src="img/looks-updates.jpg" width="1095" height="581" alt="The update log tab with search, kind filters and the latest release open, showing how many changes it holds" loading="lazy">
 				</figure>
 				<p>Kinds are New, Improved, Fixed, Removed and Security. Versions sort by number, so 1.10 comes after 1.9. <code>UpdateLog = false</code> builds nothing.</p>
 				<p><code>UpdateCheck = { Url = "..." }</code> reads a version number from your own address a moment after the hub opens and tells players when a newer one is out. It never runs what it downloads. For bug reports, <code>Window:SupportPanel()</code> lists what the player's executor can do and which rows are locked for it, and <code>Window:ErrorsPanel()</code> lists failed callbacks with tracebacks. Both are rows in the Settings tab too.</p>
@@ -460,7 +461,8 @@ Translate = {
 
 			<section id="assistants" aria-labelledby="assistants-h">
 				<h2 id="assistants-h"><a class="heading-link" href="#assistants">For AI assistants</a></h2>
-				<p>If you build hubs with an AI assistant, give it two files:</p>
+				<p>An assistant writes a working hub when it has read Halcyon's reference first. This site serves it at <a href="llms-full.txt">llms-full.txt</a>, with a short index at <a href="llms.txt">llms.txt</a>; <a href="https://github.com/ScriptsForDays/Halcyon/blob/main/docs/prompts.md">prompts.md</a> has the prompt to paste before your own request. The library also reads calls written for other hub libraries, such as <code>CreateToggle({ Name = ... })</code>, and with <code>Debug = true</code> prints the Halcyon name for each.</p>
+				<p>The two files to give it:</p>
 				<ul>
 					<li><a href="https://github.com/ScriptsForDays/Halcyon/blob/main/LLM.txt">LLM.txt</a> lists every component in the same shape: what it's for, when not to use it, its options, its looks and common mistakes.</li>
 					<li><a href="https://github.com/ScriptsForDays/Halcyon/blob/main/docs/llm-guide.md">llm-guide.md</a> explains how to pick controls, how much to put on a tab and what to leave out, with the reasons.</li>
@@ -473,61 +475,7 @@ Translate = {
 
 			<section id="changelog" aria-labelledby="changelog-h">
 				<h2 id="changelog-h"><a class="heading-link" href="#changelog">Changelog</a></h2>
-				<h3>2.4.1</h3>
-				<ul>
-					<li>Home no longer reads "Keyless key" for the tier that needs no key.</li>
-				</ul>
-				<h3>2.4.0</h3>
-				<ul>
-					<li><code>Window:Home()</code>, a ready first tab.</li>
-					<li>Tabs given <code>Build</code> fill over frames, and <code>Window:LoadGame</code> runs a module per game.</li>
-					<li>Look changes: rows are 44 px by default, stat tiles are plain unless <code>Style = "Card"</code>, banners without a picture have no box, and a narrow window shows tab icons.</li>
-					<li>Button groups take <code>Confirm</code>, <code>Color</code> and <code>Equal</code>.</li>
-					<li>Fixed: <code>Hold</code> buttons run again and answer gamepad A and Enter; disabled and locked rows ignore both; the colour picker shows its hue.</li>
-				</ul>
-				<h3>2.3.1</h3>
-				<ul>
-					<li><code>Translate = true</code> shows a hub's own text in the player's language.</li>
-					<li>Longer words in other languages stay inside log filters, chart legends, stat cards and buttons.</li>
-					<li>Item names, tier names, section titles and input placeholders shrink a little before they are cut off.</li>
-				</ul>
-				<h3>2.3.0</h3>
-				<ul>
-					<li>The resize grip keeps the window's corner under the pointer wherever the window sits.</li>
-					<li>Sub-pages, pop-out sections, favourites and tabs players can drag into order.</li>
-					<li>Gauge, Knob, Chart, ItemGrid, Waypoints and Viewport.</li>
-					<li>Notices that count down around their border, update in place by <code>Id</code> and fold repeats together.</li>
-					<li>Moving backgrounds for the window and sections.</li>
-					<li>Search marks the matched words and steps through every match.</li>
-					<li>Share codes, undo, per-game configs, nine languages, an update check, and support and errors panels.</li>
-					<li><code>Debug</code>, <code>Halcyon:Build</code>, <code>RegisterElement</code> and Luau types.</li>
-				</ul>
-				<h3>2.2.0</h3>
-				<ul>
-					<li>Every built-in part turns on or off with <code>true</code> or <code>false</code>, and <code>Window:Set</code> flips them live.</li>
-					<li>Header styles, including a big logo above the sidebar.</li>
-					<li>List, Tags, PlayerList, MenuButton, Stat, Graph, Log, Banner and Link, plus row menus, sheets and a quick bar.</li>
-					<li>Notices with a full-height accent edge, hover pause, swipe to dismiss and a history behind a bell.</li>
-					<li>Shorter labels throughout, and a playable demo on this site.</li>
-				</ul>
-				<h3>2.1.0</h3>
-				<ul>
-					<li>Images from a URL or workspace file anywhere the UI takes one, through <code>getcustomasset</code>.</li>
-					<li><code>TopbarImage</code> in six shapes.</li>
-					<li>Discord buttons for the key prompt and the profile card.</li>
-					<li><code>UpdateLog</code>, a tab of releases with search, filters and an unseen badge.</li>
-				</ul>
-				<h3>2.0.0</h3>
-				<ul>
-					<li>Named looks for every control, and five presets.</li>
-					<li>Twelve new controls, including Radio, Tiles, Table and DatePicker.</li>
-					<li>Window looks, open animations, tab markers and tabs inside sections.</li>
-					<li>Tooltips, spotlights, five more notice styles and Ctrl+K search.</li>
-					<li>Six more themes, live personalising and a theme builder.</li>
-					<li>Loading, what's-new, empty-state and lock panels.</li>
-				</ul>
-				<h3>1.0.0</h3>
-				<p>First release. The full history is in <a href="https://github.com/ScriptsForDays/Halcyon/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+				<p>Every release, with how many changes of each kind it holds, is on the <a href="changelog.html">changelog page</a>. It is built from the library's own changelog each time the site is published.</p>
 			</section>
 
 			<footer class="footer">
