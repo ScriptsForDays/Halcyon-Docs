@@ -720,7 +720,7 @@ for _, name in
 	string.split(
 		"Activated,MouseEnter,MouseLeave,MouseMoved,MouseButton1Down,MouseButton1Up,MouseButton1Click,MouseButton2Click,MouseButton2Down,"
 			.. "MouseButton2Up,InputBegan,InputChanged,InputEnded,FocusLost,Focused,Destroying,ChildAdded,ChildRemoved,Changed,"
-			.. "Heartbeat,RenderStepped,Stepped,CharacterAdded,Completed,SelectionGained,SelectionLost,TouchTap,TouchLongPress,"
+			.. "Heartbeat,RenderStepped,PreRender,Stepped,CharacterAdded,Completed,SelectionGained,SelectionLost,TouchTap,TouchLongPress,"
 			.. "ReturnPressedFromOnScreenKeyboard,PlayerAdded,PlayerRemoving,DescendantAdded,DescendantRemoving,AncestryChanged,"
 			.. "MouseWheelForward,MouseWheelBackward,WindowFocused,WindowFocusReleased,LastInputTypeChanged,TextChanged,"
 			.. "JumpRequest,CharacterRemoving,Idled,TextBoxFocused,TextBoxFocusReleased,TeleportInitFailed",
@@ -2066,6 +2066,7 @@ function Engine.step(dt, payload)
 	rawget(workspace, "props").DistributedGameTime = Engine.now
 	runTimers()
 	stepTweens()
+	runService.PreRender:Fire(dt)
 	runService.RenderStepped:Fire(dt)
 	runService.Heartbeat:Fire(dt)
 	runService.Stepped:Fire(Engine.now, dt)
